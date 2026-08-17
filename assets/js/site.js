@@ -115,46 +115,6 @@ renderList()
 //#region model
 /*  CRUD   ------------------------------------------------------- */
 
-// format [ {wish:value} ]
-
-function createWish(userWish) {
-  let myData = { wish: userWish };
-  wishData.push(myData);
-  return "ok";
-}
-
-function readWish(index) {
-  let myData = wishData[index];
-
-  if (myData == undefined) {
-    return "not found";
-  }
-
-  return myData;
-}
-
-function updateWish(index, newWish) {
-  let myData = wishData[index];
-
-  if (myData == undefined) {
-    return "not found";
-  }
-  wishData.wish = newWish;
-
-  return "ok";
-}
-
-function deleteWish(index) {
-  let myData = wishData[index];
-
-  if (myData == undefined) {
-    return "not found";
-  }
-
-  wishData.splice(index, 1);
-
-  return "ok";
-}
 
 //#endregion
 
