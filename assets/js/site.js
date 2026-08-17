@@ -1,161 +1,53 @@
-// write cool JS hwere!!
-// data for wish list
-// format {wish:value}
-
-// load
-let wishData = [];
-
-//init
-renderStatics("app");
-renderList();
-
-//#region view functions
-
-function renderStatics(appId) {
-  // her bor jeg
-  let myAppContainer = document.getElementById(appId);
-
-  const myHeader = document.createElement("header");
-
-   //h1
-  const myHeadline = document.createElement("h1");
-  myHeadline.innerText = "Ønske sky";
-  myHeadline.id = "myHeadline";
- myHeader.appendChild(myHeadline);
 
 
-  //input
-  const myInputSection = document.createElement("section");
-  myInputSection.id = "myInputSection";
+createStatics()
 
-  const myInput = document.createElement("input");
-  myInput.id = "myInput";
-  myInput.placeholder = "Skriv dit ønske her";
-  myInputSection.appendChild(myInput);
 
-  //button
-  const myButton = document.createElement("button");
-  myButton.id = "myButton";
-  myButton.innerText = "Gem ønske";
 
-  myButton.addEventListener("click", newWishCallback);
 
-  myInputSection.appendChild(myButton);
+function createStatics(){
+  console.log("createStatics() called");
+let myAppElement=document.getElementById("app");
 
-  myHeader.appendChild(myInputSection);
+let myNumberSlider=document.createElement("input");
+myNumberSlider.setAttribute("type","range");
+myNumberSlider.setAttribute("min","1");
+myNumberSlider.setAttribute("max","3");
+myNumberSlider.setAttribute("value","2");
+myNumberSlider.setAttribute("id","numberSlider");
 
-  myAppContainer.appendChild(myHeader);
+let myNumberOutput=document.createElement("span");
+myNumberOutput.setAttribute("id","numberOutput");
+myNumberOutput.innerHTML=myNumberSlider.value;
 
-  
+myNumberSlider.addEventListener("input",function(){
+    let myNumberValue=document.getElementById("numberSlider").value;
+     myNumberOutput=document.getElementById("numberOutput");
+    myNumberOutput.innerHTML=myNumberValue;
+});
 
-  // wishlist
-  const myWishListSection = document.createElement("section");
-  myWishListSection.id = "myWishListSection";
-  myWishListSection.innerText = "Her kommer dine ønsker";
-  myAppContainer.appendChild(myWishListSection);
+  myAppElement.appendChild(myNumberSlider);
+  myAppElement.appendChild(myNumberOutput);
+
+let myGenerateButton=document.createElement("button");
+
+myGenerateButton.setAttribute("id","generateButton");
+myGenerateButton.innerHTML="vælg gruppe";
+
+let myOutputElement=document.createElement("div");
+myOutputElement.setAttribute("id","output");
+myOutputElement.innerHTML="";
+
+myGenerateButton.addEventListener("click",function(){
+    let myNumberValue=document.getElementById("numberSlider").value;
+    let myRandomNumber=generateRandomNumber(1, myNumberValue);
+    myOutputElement.innerHTML=myRandomNumber;
+});
+
+    myAppElement.appendChild(myGenerateButton);
+    myAppElement.appendChild(myOutputElement);
 }
 
-
-function renderList() {
-  console.log("renderList called");
-  // her bor listen
-  let myListBox = document.getElementById("myWishListSection");
-
-myListBox.innerHTML=""
-  // loop
-  wishData.forEach((dataEntry,index) => {
-    // build html til liste element
-    //console.log(dataEntry.wish);
-
-    // list container
-    let myWishCard = document.createElement("div");
-myWishCard.classList.add("myWishCard");
-    //list text
-    let myWishText = document.createElement("p");
-    let myDeleteButton = document.createElement("button");
-    myWishText.innerText = dataEntry.wish;
-    myWishCard.appendChild(myWishText);
-
-    // delete button
-    myDeleteButton.innerText = "Slet";
-    myDeleteButton.addEventListener("click",()=>{
-deleteWishCallback(index)
-    })
-
-    myWishCard.appendChild(myDeleteButton);
-    myListBox.appendChild(myWishCard);
-  });
+function generateRandomNumber(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-
-/* view functions end   ------------------------------------------------------- */
-//#endregion
-
-//#region controllers
-
-
-function newWishCallback() {
-   
-
-    let userWish=document.getElementById("myInput").value;
-
-   createWish(userWish)
-   renderList()
-}
-
-function deleteWishCallback(index) {
-console.log("deleteWishCallback");
-deleteWish(index)
-renderList()
-
-}
-
-
-//#endregion
-
-//#region model
-/*  CRUD   ------------------------------------------------------- */
-
-// format [ {wish:value} ]
-
-function createWish(userWish) {
-  let myData = { wish: userWish };
-  wishData.push(myData);
-  return "ok";
-}
-
-function readWish(index) {
-  let myData = wishData[index];
-
-  if (myData == undefined) {
-    return "not found";
-  }
-
-  return myData;
-}
-
-function updateWish(index, newWish) {
-  let myData = wishData[index];
-
-  if (myData == undefined) {
-    return "not found";
-  }
-  wishData.wish = newWish;
-
-  return "ok";
-}
-
-function deleteWish(index) {
-  let myData = wishData[index];
-
-  if (myData == undefined) {
-    return "not found";
-  }
-
-  wishData.splice(index, 1);
-
-  return "ok";
-}
-
-//#endregion
-
-
