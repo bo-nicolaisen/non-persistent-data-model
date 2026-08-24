@@ -3,7 +3,10 @@
 // format {wish:value}
 
 // load
+
 let wishData = [];
+readLocalStorage()
+
 
 //init
 renderStatics("app");
@@ -115,6 +118,71 @@ renderList()
 //#region model
 /*  CRUD   ------------------------------------------------------- */
 
+// format [ {wish:value} ]
+
+function createWish(userWish) {
+   //læse local storage
+   readLocalStorage()
+  let myData = { wish: userWish };
+  wishData.push(myData);
+ // gemme local storage
+  writeLocalStorage()
+  return "ok";
+}
+
+function readWish(index) {
+   readLocalStorage()
+  let myData = wishData[index];
+
+  if (myData == undefined) {
+    return "not found";
+  }
+
+  return myData;
+}
+
+function updateWish(index, newWish) {
+  readLocalStorage()
+  let myData = wishData[index];
+
+  if (myData == undefined) {
+    return "not found";
+  }
+  wishData.wish = newWish;
+
+ writeLocalStorage()
+  return "ok";
+}
+
+function deleteWish(index) {
+   readLocalStorage()
+  let myData = wishData[index];
+
+  if (myData == undefined) {
+    return "not found";
+  }
+
+  wishData.splice(index, 1);
+
+ writeLocalStorage()
+  return "ok";
+}
+
+function writeLocalStorage(){
+let serializedData=JSON.stringify(wishData)
+localStorage.setItem("wishData",serializedData)
+}
+
+function readLocalStorage(){
+   let readData= localStorage.getItem("wishData")
+   let ParsedData=JSON.parse(readData)
+
+   if (ParsedData!=null){
+    wishData=ParsedData
+   }
+}
+
+ 
 
 //#endregion
 
