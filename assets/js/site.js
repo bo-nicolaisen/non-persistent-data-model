@@ -3,7 +3,10 @@
 // format {wish:value}
 
 // load
+
 let wishData = [];
+readLocalStorage()
+
 
 //init
 renderStatics("app");
@@ -118,12 +121,17 @@ renderList()
 // format [ {wish:value} ]
 
 function createWish(userWish) {
+   //læse local storage
+   readLocalStorage()
   let myData = { wish: userWish };
   wishData.push(myData);
+ // gemme local storage
+  writeLocalStorage()
   return "ok";
 }
 
 function readWish(index) {
+   readLocalStorage()
   let myData = wishData[index];
 
   if (myData == undefined) {
@@ -134,6 +142,7 @@ function readWish(index) {
 }
 
 function updateWish(index, newWish) {
+  readLocalStorage()
   let myData = wishData[index];
 
   if (myData == undefined) {
@@ -141,10 +150,12 @@ function updateWish(index, newWish) {
   }
   wishData.wish = newWish;
 
+ writeLocalStorage()
   return "ok";
 }
 
 function deleteWish(index) {
+   readLocalStorage()
   let myData = wishData[index];
 
   if (myData == undefined) {
@@ -153,8 +164,25 @@ function deleteWish(index) {
 
   wishData.splice(index, 1);
 
+ writeLocalStorage()
   return "ok";
 }
+
+function writeLocalStorage(){
+let serializedData=JSON.stringify(wishData)
+localStorage.setItem("wishData",serializedData)
+}
+
+function readLocalStorage(){
+   let readData= localStorage.getItem("wishData")
+   let ParsedData=JSON.parse(readData)
+
+   if (ParsedData!=null){
+    wishData=ParsedData
+   }
+}
+
+ 
 
 //#endregion
 
